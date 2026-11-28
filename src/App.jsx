@@ -1,122 +1,216 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useState } from "react";
+
+import FormPanel from "./components/FormPanel";
+import CVPreview from "./components/CVPreview";
+
+import { createInitialCV } from "./data/initialCV";
+import exampleCV from "./data/exampleCV";
+
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [cvData, setCvData] = useState(createInitialCV);
+      // createInitialCV is passed without parentheses. React uses it as a lazy initislzer,
+      //  so it calls the function when intializing the rather tahn before every render.
+  const [isPreviewMode, setIsPreviewMode] = useState(false);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+  // Update personal information
+  function handlePersonalChange(e) {
+    const { name, value } = e.target;
 
-      <div className="ticks"></div>
+    setCvData((prev) => ({
+      ...prev,
+      personal: {
+        ...prev.personal,
+        [name]: value
+      }
+    }));
+  }
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  // Create a new education entry
+  function createEducationEntry() {
+    return {
+      id: crypto.randomUUID(),
+      school: "",
+      degree: "",
+      field: "",
+      startDate: "",
+      endDate: ""
+    };
+  }
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  // Add an education entry
+  function handleAddEducation() {
+    const newEntry = createEducationEntry();
+
+    setCvData((prev) => ({
+      ...prev,
+      education: [...prev.education, newEntry]
+    }));
+  }
+
+  // Update an education entry
+  function handleEducationChange(id, e) {
+    const { name, value } = e.target;
+
+    setCvData((prev) => ({
+      ...prev,
+      education: prev.education.map((entry) =>
+        entry.id === id
+          ? { ...entry, [name]: value }
+          : entry
+      )
+    }));
+  }
+
+  // Remove an education entry
+  function handleRemoveEducation(id) {
+    setCvData((prev) => ({
+      ...prev,
+      education: prev.education.filter(
+        (entry) => entry.id !== id
+      )
+    }));
+  }
+
+  // Create a new experience entry
+  function createExperienceEntry() {
+    return {
+      id: crypto.randomUUID(),
+      company: "",
+      role: "",
+      startDate: "",
+      endDate: "",
+      description: ""
+    };
+  }
+
+  // Add an experience entry
+  function handleAddExperience() {
+    const newEntry = createExperienceEntry();
+
+    setCvData((prev) => ({
+      ...prev,
+      experience: [...prev.experience, newEntry]
+    }));
+  }
+
+  // Update an experience entry
+  function handleExperienceChange(id, e) {
+    const { name, value } = e.target;
+
+    setCvData((prev) => ({
+      ...prev,
+      experience: prev.experience.map((entry) =>
+        entry.id === id
+          ? { ...entry, [name]: value }
+          : entry
+      )
+    }));
+  }
+
+  // Remove an experience entry
+  function handleRemoveExperience(id) {
+    setCvData((prev) => ({
+      ...prev,
+      experience: prev.experience.filter(
+        (entry) => entry.id !== id
+      )
+    }));
+  }
+
+  // Add a skill
+
+function handleAddSkill(skill) {
+  const newSkill = skill.trim();
+
+  if (!newSkill) return;
+
+  setCvData((prev) => {
+    if (prev.skills.includes(newSkill)) return prev;
+
+    return {
+      ...prev,
+      skills: [...prev.skills, newSkill]
+    };
+  });
 }
 
-export default App
+
+  // Remove a skill using its array index
+  function handleRemoveSkill(index) {
+    setCvData((prev) => ({
+      ...prev,
+      skills: prev.skills.filter((_, i) => i !== index)
+    }));
+  }
+
+  // Reset the CV
+  function handleClearAll() {
+    setCvData(createInitialCV());
+    setIsPreviewMode(false);
+  }
+
+  // Load sample CV information
+  function handleLoadExample() {
+    setCvData({
+      ...exampleCV,
+      personal: { ...exampleCV.personal },
+      education: exampleCV.education.map((entry) => ({ ...entry })),
+      experience: exampleCV.experience.map((entry) => ({ ...entry })),
+      skills: [...exampleCV.skills]
+    });
+
+    setIsPreviewMode(false);
+  }
+
+  // Switch between editing and previewing
+  function handleTogglePreview() {
+    setIsPreviewMode((prev) => !prev);
+  }
+
+  return (
+    <main className="app">
+      <div className="app-actions">
+        <button type="button" onClick={handleLoadExample}>
+          Load Example
+        </button>
+
+        <button type="button" onClick={handleClearAll}>
+          Clear All
+        </button>
+
+        <button type="button" onClick={handleTogglePreview}>
+          {isPreviewMode ? "Edit CV" : "Preview CV"}
+        </button>
+      </div>
+
+      <div
+        className={`app-container ${isPreviewMode ? "preview-mode" : ""}`}
+      >
+        {!isPreviewMode && (
+          <FormPanel
+            personalData={cvData.personal}
+            onPersonalChange={handlePersonalChange}
+            educationData={cvData.education}
+            onAddEducation={handleAddEducation}
+            onEducationChange={handleEducationChange}
+            onRemoveEducation={handleRemoveEducation}
+            experienceData={cvData.experience}
+            onAddExperience={handleAddExperience}
+            onExperienceChange={handleExperienceChange}
+            onRemoveExperience={handleRemoveExperience}
+            skillsData={cvData.skills}
+            onAddSkill={handleAddSkill}
+            onRemoveSkill={handleRemoveSkill}
+          />
+        )}
+
+        <CVPreview cvData={cvData} />
+      </div>
+    </main>
+  );
+}
+
+export default App;
