@@ -1,0 +1,35 @@
+
+.education-form {
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.education-form h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.education-entry {
+  padding: 18px;
+  margin-bottom: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.education-entry h4 {
+  margin-top: 0;
+  color: #374151;
+}
+
+.education-entry button {
+  background: #dc2626;
+}
+
+.education-entry button:hover {
+  background: #b91c1c;
+}
+
+.education-form > button {
+  margin-top: 4px;
+}

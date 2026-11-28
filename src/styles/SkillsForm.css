@@ -1,0 +1,38 @@
+
+.skills-form {
+  padding: 20px 0;
+}
+
+.skills-form h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.skill-item button {
+  padding: 5px 9px;
+  border-radius: 15px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 12px;
+}
+
+.skill-item button:hover {
+  background: #fecaca;
+}
