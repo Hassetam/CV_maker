@@ -170,6 +170,10 @@ function handleAddSkill(skill) {
     setIsPreviewMode((prev) => !prev);
   }
 
+  function handleDownloadPDF() {
+    window.print();
+  }
+
   return (
     <main className="app">
       <div className="app-actions">
@@ -183,6 +187,10 @@ function handleAddSkill(skill) {
 
         <button type="button" onClick={handleTogglePreview}>
           {isPreviewMode ? "Edit CV" : "Preview CV"}
+        </button>
+
+        <button type="button" onClick={handleDownloadPDF}>
+          Download PDF
         </button>
       </div>
 
@@ -209,6 +217,8 @@ function handleAddSkill(skill) {
 
         <CVPreview cvData={cvData} />
       </div>
+
+      
     </main>
   );
 }

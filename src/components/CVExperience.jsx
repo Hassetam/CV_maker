@@ -22,7 +22,7 @@ function CVExperience({ experienceData }) {
           {entry.company && <p>{entry.company}</p>}
 
           {(entry.startDate || entry.endDate) && (
-            <p>
+            <p className="cv-dates">
               {[entry.startDate, entry.endDate]
                 .filter(Boolean)
                 .join(" – ")}

@@ -26,7 +26,7 @@ function CVEducation({ educationData }) {
           )}
 
           {(entry.startDate || entry.endDate) && (
-            <p>
+            <p className="cv-dates">
               {[entry.startDate, entry.endDate]
                 .filter(Boolean)
                 .join(" – ")}
