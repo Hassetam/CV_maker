@@ -4,7 +4,7 @@ import EducationForm from "./EducationForm";
 import ExperienceForm from "./ExperienceForm";
 import SkillsForm from "./SkillsForm";
 
-import "../styles/FormPanel.css";
+
 
 function FormPanel({
   personalData,
