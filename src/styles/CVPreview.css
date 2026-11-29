@@ -1,7 +1,11 @@
 
 .cv-preview {
   width: 100%;
-  min-height: 1123px;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  position: static;
+
   padding: 48px;
   background: #ffffff;
   border-radius: 12px;
@@ -113,18 +117,29 @@
 }
 
 /* Print layout */
+
 @page {
   size: A4;
   margin: 15mm;
 }
 
 @media print {
-  body {
-    background: #ffffff;
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
   }
 
   .app {
-    padding: 0;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
   }
 
   .app-actions,
@@ -135,17 +150,34 @@
 
   .app-container,
   .app-container.preview-mode {
-    display: block;
-    padding: 0;
-    margin: 0;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
 
   .cv-preview {
-    width: 100%;
-    min-height: 0;
-    padding: 0;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
     border-radius: 0;
     box-shadow: none;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .cv-contact a {
+    color: #111827;
+    text-decoration: none;
   }
 
   .cv-education-entry,
@@ -155,10 +187,5 @@
 
   .cv-section h2 {
     break-after: avoid;
-  }
-
-  .cv-contact a {
-    color: #1f2937;
-    text-decoration: none;
   }
 }

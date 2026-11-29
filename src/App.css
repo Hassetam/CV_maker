@@ -37,10 +37,12 @@ button:hover {
 }
 
 .app {
-  min-height: 100vh;
+  height: 100vh;
   padding: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
-
 .app-actions {
   display: flex;
   justify-content: flex-end;
@@ -53,10 +55,13 @@ button:hover {
 .app-container {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 24px;
   max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .app-container.preview-mode {
@@ -69,6 +74,8 @@ button:hover {
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .form-panel > h2 {
@@ -113,12 +120,26 @@ button:hover {
 }
 
 @media (max-width: 900px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
   .app-container {
+    flex: initial;
     grid-template-columns: 1fr;
   }
 
-  .app-container.preview-mode {
-    grid-template-columns: 1fr;
+  .form-panel {
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .cv-preview {
+    height: auto;
+    min-height: 1123px;
+    overflow: visible;
   }
 }
 
