@@ -3,7 +3,7 @@ const exampleCV = {
   personal: {
     name: "Abebe Kebede",
     email: "abekebe@gmail.com",
-    phone: "09 00 00 00 00",
+    phone: "0998765432",
     location: "Addis Ababa, Ethiopia",
     linkedin: "https://linkedin.com/in/abekebe",
     github: "https://github.com/abekebe"

@@ -21,15 +21,15 @@
   gap: 8px;
   padding: 6px 8px 6px 12px;
   border-radius: 20px;
-  background: #eff6ff;
-  color: #1e40af;
+  background: #e1f9fa;
+  color: #444b4a;
 }
 
 .skill-item button {
   padding: 5px 9px;
   border-radius: 15px;
-  background: #fee2e2;
-  color: #991b1b;
+  background: #f6d1d1;
+  color: #1a0b0b;
   font-size: 12px;
 }
 

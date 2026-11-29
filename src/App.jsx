@@ -45,8 +45,9 @@ function App() {
     const newEntry = createEducationEntry();
 
     setCvData((prev) => ({
-      ...prev,
+      ...prev, // copies existing personal, experiebce,.. like all other cv objects.
       education: [...prev.education, newEntry]
+      // ...prev.education copies all other education entries.
     }));
   }
 
@@ -172,6 +173,7 @@ function handleAddSkill(skill) {
 
   function handleDownloadPDF() {
     window.print();
+    // this is a built-in js browser method that tells the browser to open its print dialog
   }
 
   return (

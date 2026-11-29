@@ -25,15 +25,15 @@ textarea {
 button {
   cursor: pointer;
   border: none;
-  border-radius: 6px;
+  border-radius: 90px;
   padding: 10px 16px;
-  background: #2563eb;
+  background: rgb(100, 95, 96);
   color: white;
   transition: background 0.2s ease;
 }
 
 button:hover {
-  background: #1d4ed8;
+  background: #000000;
 }
 
 .app {
